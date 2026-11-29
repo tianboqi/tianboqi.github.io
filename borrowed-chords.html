@@ -595,9 +595,9 @@ const RARITY_EN = { diatonic:'In the key', common:'Common', ok:'Usable', rare:'R
 
 const SOURCES = [
   { id:'mixture', name:'Modal mixture',
-    desc:'Chords lifted straight out of the parallel minor — iv, ♭III, ♭VI, ♭VII, iiø7, minor i. By far the most common source of color in a major key.' },
+    desc:'Chords lifted straight out of the parallel natural minor (Aeolian) — minor i, iiø7, ♭III, iv, minor v, ♭VI, ♭VII. By far the most common source of color in a major key.' },
   { id:'modal', name:'Other modal borrowings',
-    desc:'The ♯4 of Lydian (II, ♯ivø7), the ♭7 of Mixolydian (♭VII, minor v), the ♭2 of Phrygian (♭II).' },
+    desc:'Everything borrowed from somewhere other than Aeolian: the ♭2 of Phrygian (♭II), the ♯4 of Lydian (II, II7, ♯ivø7), the ♭7 of Mixolydian (♭VIImaj7, minor v), the ♮6 of Dorian (viø7) and the leading tone of harmonic minor (vii°7).' },
   { id:'secdom', name:'Secondary dominants',
     desc:'Treat any diatonic chord as a temporary tonic and put a dominant a fifth above it. The most general way out of the key.' },
   { id:'secdim', name:'Passing diminished',
@@ -647,7 +647,7 @@ const SEVENTH = [
 },
 /* ───── 1  ♭II / ♯I ────────────────────────────────────── */
 {
-  maj7:{ r:'common', tag:'Phrygian ♭II', s:['modal','mixture'],
+  maj7:{ r:'common', tag:'Phrygian ♭II', s:['modal'],
     t:'The ♭2 of Phrygian, built into a major seventh. Jazz drops it straight onto the tonic as a gentler substitute for the dominant; classical writing uses the triad in first inversion before V, where it is called the <em>Neapolitan sixth</em>.',
     p:[{ n:'The color within the key', c:[C(0,'maj7'),C(1,'maj7'),C(0,'maj7')] },
        { n:'Classical approach to V', c:[C(5,'m7'),C(1,'maj7'),C(7,'dom7'),C(0,'maj7')],
@@ -678,8 +678,8 @@ const SEVENTH = [
     t:'The diatonic ii, the starting point of functional harmony.',
     p:[{ n:'The color within the key', c:[C(0,'maj7'),C(2,'m7'),C(0,'maj7')] },
        { n:'ii – V – I', c:[C(2,'m7'),C(7,'dom7'),C(0,'maj7')] }] },
-  dom7:{ r:'common', tag:'V7/V', s:['secdom','blues'],
-    t:'The most-used secondary dominant. Its ♯4 is the leading tone of V, which is why it is the easiest non-diatonic note for an ear to accept.',
+  dom7:{ r:'common', tag:'V7/V · Lydian II7', s:['secdom','modal','blues'],
+    t:'The most-used secondary dominant. Its ♯4 is the leading tone of V, which is why it is the easiest non-diatonic note for an ear to accept — and it is also the seventh chord Lydian builds on its second degree, so when it does not resolve to V it reads as Lydian II7.',
     p:[{ n:'Resolving to V', c:[C(0,'maj7'),C(2,'dom7'),C(7,'dom7'),C(0,'maj7')] },
        { n:'Arriving from vi', c:[C(0,'maj7'),C(9,'m7'),C(2,'dom7'),C(7,'dom7'),C(0,'maj7')] }] },
   m7b5:{ r:'common', tag:'Aeolian iiø7', s:['mixture'],
@@ -746,7 +746,7 @@ const SEVENTH = [
     p:[{ n:'The color within the key', c:[C(0,'maj7'),C(5,'dom7'),C(0,'maj7')] },
        { n:'Blues', c:[C(0,'dom7'),C(5,'dom7'),C(0,'dom7')] },
        { n:'As V7/♭VII', c:[C(0,'maj7'),C(5,'dom7'),C(10,'maj7'),C(0,'maj7')] }] },
-  m7b5:{ r:'rare', tag:'Rare', s:['mixture'],
+  m7b5:{ r:'rare', tag:'Rare', s:['chromatic'],
     t:'Rare in a major key. It belongs to minor-key writing, or to a line where iv is darkened one step further.' },
   dim7:{ r:'none' }
 },
@@ -776,7 +776,7 @@ const SEVENTH = [
     t:'The triad is diatonic, but the major seventh on top (F♯ in C) is not in the key — it is the ♯4 that makes Lydian, and this chord is exactly the V of Lydian. The dominant function evaporates and what remains is that brightness.',
     p:[{ n:'The color within the key', c:[C(0,'maj7'),C(7,'maj7'),C(0,'maj7')] },
        { n:'Modal context', c:[C(0,'maj7'),C(7,'maj7'),C(9,'m7'),C(5,'maj7')] }] },
-  m7:{ r:'common', tag:'Mixolydian v', s:['mixture','relii'],
+  m7:{ r:'common', tag:'Mixolydian v', s:['mixture','modal','relii'],
     t:'Minor v removes the leading tone, so the dominant function goes with it. Its usual job is to act as the ii of IV — <em>v7 – I7 – IV</em> — moving the music toward the subdominant.',
     p:[{ n:'The color within the key', c:[C(0,'maj7'),C(7,'m7'),C(0,'maj7')] },
        { n:'Secondary ii–V into IV', c:[C(0,'maj7'),C(7,'m7'),C(0,'dom7'),C(5,'maj7')] }] },
@@ -819,13 +819,13 @@ const SEVENTH = [
     t:'The dominant of ii, made by turning the diatonic vi major and adding a seventh. <em>I – VI7 – ii – V – I</em> has been standard since Tin Pan Alley.',
     p:[{ n:'A · diatonic vi', c:[C(0,'maj7'),C(9,'m7'),C(2,'m7'),C(7,'dom7'),C(0,'maj7')] },
        { n:'B · secondary dominant', c:[C(0,'maj7'),C(9,'dom7'),C(2,'m7'),C(7,'dom7'),C(0,'maj7')] }] },
-  m7b5:{ r:'rare', tag:'Rare', s:['mixture','chromatic'],
-    t:'Occasionally used to darken vi one step at a time inside a descending line; almost never on its own.' },
+  m7b5:{ r:'rare', tag:'Dorian viø7', s:['modal','chromatic'],
+    t:'The vi chord of the parallel Dorian, whose ♭3 turns vi7 half-diminished. Occasionally used to darken vi one step at a time inside a descending line; almost never on its own.' },
   dim7:{ r:'none' }
 },
 /* ───── 10  ♭VII ───────────────────────────────────────── */
 {
-  maj7:{ r:'common', tag:'Mixolydian ♭VII', s:['mixture','modal'],
+  maj7:{ r:'common', tag:'Mixolydian ♭VII', s:['modal'],
     t:'The VII of Mixolydian: the parallel minor puts a minor seventh here instead, so the major-seventh version is the modal one. <em>I – ♭VII – IV – I</em> is the defining rock progression, and ♭VII – I works as a cadence on its own terms.',
     p:[{ n:'The color within the key', c:[C(0,'maj7'),C(10,'maj7'),C(0,'maj7')] },
        { n:'Rock progression', c:[C(0,'maj7'),C(10,'maj7'),C(5,'maj7'),C(0,'maj7')] }] },
@@ -857,7 +857,7 @@ const SEVENTH = [
     p:[{ n:'The color within the key', c:[C(0,'maj7'),C(11,'m7b5'),C(0,'maj7')],
          note:'Heard on its own it stands in for V7 — it is V7 without its root.' },
        { n:'As a secondary ii', c:[C(11,'m7b5'),C(4,'dom7'),C(9,'m7')] }] },
-  dim7:{ r:'common', tag:'Harmonic minor vii°', s:['mixture','secdim'],
+  dim7:{ r:'common', tag:'Harmonic minor vii°', s:['modal','secdim'],
     t:'Borrowed from the parallel harmonic minor, and identical to V7♭9 without its root. Every voice moves by step when it resolves to I.',
     p:[{ n:'The color within the key', c:[C(0,'maj7'),C(11,'dim7'),C(0,'maj7')],
          note:'Every voice moves by step on the way back to I.' },
@@ -887,7 +887,7 @@ const TRIAD = [
 },
 /* ───── 1  ♭II / ♯I ────────────────────────────────────── */
 {
-  maj:{ r:'common', tag:'Phrygian ♭II', s:['modal','mixture'],
+  maj:{ r:'common', tag:'Phrygian ♭II', s:['modal'],
     t:'The ♭2 of Phrygian. Normally written in first inversion — ♭II⁶, with IV still in the bass — so that it approaches V smoothly; classical harmony calls that the <em>Neapolitan sixth</em>.',
     p:[{ n:'The color within the key', c:[C(0,'maj'),C(1,'maj'),C(0,'maj')] },
        { n:'Approach to V', c:[C(5,'min'),C(1,'maj'),C(7,'maj'),C(0,'maj')] }] },
