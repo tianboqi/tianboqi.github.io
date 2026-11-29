@@ -28,7 +28,7 @@
     html, body { height: 100%; overflow: hidden; }
 
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', 'Noto Sans CJK SC', sans-serif;
       font-size: 0.875rem;
       color: var(--ink);
       background: var(--bg);
@@ -66,6 +66,23 @@
       margin-top: 3px;
     }
     .sidebar-title a:hover { color: var(--link-hover); }
+    html[lang="zh-Hans"] .sidebar-title { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', 'Noto Sans CJK SC', sans-serif; }
+
+    /* language switch */
+    .title-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .lang-switch {
+      display: inline-flex; flex-shrink: 0; margin-top: 2px;
+      border: 1px solid var(--rule); border-radius: 6px; overflow: hidden;
+    }
+    .lang-switch button {
+      font: 600 0.7rem/1 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', 'Noto Sans CJK SC', sans-serif;
+      padding: 5px 8px; border: 0; background: var(--bg);
+      color: var(--ink-faint); cursor: pointer;
+      transition: background 0.12s, color 0.12s;
+    }
+    .lang-switch button + button { border-left: 1px solid var(--rule); }
+    .lang-switch button:hover { background: var(--surface); color: var(--ink); }
+    .lang-switch button[aria-pressed="true"] { background: var(--ink-soft); color: var(--bg); cursor: default; }
 
     .section-label {
       font-size: 0.7rem;
@@ -225,54 +242,58 @@
 
 <!-- ── Sidebar ────────────────────────────────────────────── -->
 <aside class="sidebar">
-  <div>
+  <div class="title-row">
     <div class="sidebar-title">
-      My Bird Tree
-      <a href="misc.html">← Back to Miscellaneous</a>
+      <span data-i18n="title">My Bird Tree</span>
+      <a href="misc.html" data-i18n="back">← Back to Miscellaneous</a>
+    </div>
+    <div class="lang-switch" role="group" aria-label="Language / 语言">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="zh" aria-pressed="false" lang="zh-Hans">中文</button>
     </div>
   </div>
 
   <!-- Life list upload -->
   <div>
-    <div class="section-label">eBird Life List</div>
+    <div class="section-label" data-i18n="lifeList">eBird Life List</div>
     <div class="upload-zone" id="zone-ll">
       <input type="file" id="input-ll" accept=".csv">
       <div class="uz-icon">📋</div>
-      <div class="uz-hint">Export from eBird → My eBird → Life List → Download</div>
+      <div class="uz-hint" data-i18n="lifeListHint">Export from eBird → My eBird → Life List → Download</div>
       <div class="uz-status" id="status-ll"></div>
     </div>
     <label class="chk-row">
       <input type="checkbox" id="chk-exotic" checked>
-      Include exotic / naturalized species
+      <span data-i18n="exotic">Include exotic / naturalized species</span>
     </label>
   </div>
 
   <!-- Taxonomy -->
   <div>
-    <div class="section-label">Taxonomy</div>
+    <div class="section-label" data-i18n="taxonomy">Taxonomy</div>
     <div class="upload-zone" id="zone-tx">
       <input type="file" id="input-tx" accept=".csv">
       <div class="uz-icon">🌿</div>
       <div class="uz-hint" id="hint-tx">Loading Clements checklist…</div>
       <div class="uz-status" id="status-tx"></div>
     </div>
-    <a class="download-link" href="https://www.birds.cornell.edu/clementschecklist/download/" target="_blank" rel="noopener">↗ Download Clements Checklist (Cornell Lab)</a>
+    <a class="download-link" href="https://www.birds.cornell.edu/clementschecklist/download/" target="_blank" rel="noopener" data-i18n="downloadTx">↗ Download Clements Checklist (Cornell Lab)</a>
   </div>
 
   <!-- Stats (hidden until taxonomy loaded) -->
   <div id="stats-panel" style="display:none">
-    <div class="section-label">Your List</div>
+    <div class="section-label" data-i18n="yourList">Your List</div>
     <div class="stats-block">
       <div class="stat-row">
-        <span class="stat-label">Species seen</span>
+        <span class="stat-label" data-i18n="seen">Species seen</span>
         <span class="stat-value green" id="stat-seen">—</span>
       </div>
       <div class="stat-row">
-        <span class="stat-label">Total in taxonomy</span>
+        <span class="stat-label" data-i18n="total">Total in taxonomy</span>
         <span class="stat-value" id="stat-total">—</span>
       </div>
       <div class="stat-row">
-        <span class="stat-label">Coverage</span>
+        <span class="stat-label" data-i18n="coverage">Coverage</span>
         <span class="stat-value green" id="stat-pct">—</span>
       </div>
       <div class="progress-bar-wrap"><div class="progress-bar" id="stat-bar" style="width:0%"></div></div>
@@ -281,21 +302,22 @@
 
   <!-- Legend -->
   <div>
-    <div class="section-label">Legend</div>
+    <div class="section-label" data-i18n="legend">Legend</div>
     <div class="legend">
-      <div class="legend-row"><div class="legend-swatch" style="background:#15803d"></div>100% of group seen</div>
-      <div class="legend-row"><div class="legend-swatch" style="background:#86efac"></div>Partially seen</div>
-      <div class="legend-row"><div class="legend-swatch" style="background:#fff;border:1px solid #cdc9c0"></div>Nothing seen</div>
+      <div class="legend-row"><div class="legend-swatch" style="background:#15803d"></div><span data-i18n="lgAll">100% of group seen</span></div>
+      <div class="legend-row"><div class="legend-swatch" style="background:#86efac"></div><span data-i18n="lgPart">Partially seen</span></div>
+      <div class="legend-row"><div class="legend-swatch" style="background:#fff;border:1px solid #cdc9c0"></div><span data-i18n="lgNone">Nothing seen</span></div>
       <div style="height:4px"></div>
-      <div class="legend-row"><div class="legend-dot" style="background:#15803d"></div>Species in your list</div>
-      <div class="legend-row"><div class="legend-dot" style="background:#cdc9c0"></div>Not yet seen</div>
+      <div class="legend-row"><div class="legend-dot" style="background:#15803d"></div><span data-i18n="lgSeen">Species in your list</span></div>
+      <div class="legend-row"><div class="legend-dot" style="background:#cdc9c0"></div><span data-i18n="lgUnseen">Not yet seen</span></div>
     </div>
   </div>
 
   <div class="hint-text remarks">
     <ul>
       <li id="remark-version">Built from the latest eBird/Clements Checklist — drop a different version's CSV above to override it. If your eBird list was exported under a different version, some species will be "unmatched".</li>
-      <li>Only eBird life list exports are supported for now; 懂鸟 lists are not.</li>
+      <li data-i18n="remarkDongniao">Only eBird life list exports are supported for now; 懂鸟 lists are not.</li>
+      <li data-i18n-html="remarkNames"></li>
       <li id="remark-layout">Laid out by Linnaean rank.</li>
     </ul>
   </div>
@@ -306,11 +328,11 @@
   <canvas id="tree-canvas"></canvas>
 
   <div class="canvas-controls">
-    <div class="canvas-hint">Scroll to zoom<br>Drag to pan<br>Hover for details</div>
+    <div class="canvas-hint" data-i18n-html="canvasHint">Scroll to zoom<br>Drag to pan<br>Hover for details</div>
     <div class="zoom-btns">
-      <button class="zoom-btn" id="btn-zi" title="Zoom in">+</button>
-      <button class="zoom-btn" id="btn-zo" title="Zoom out">−</button>
-      <button class="zoom-btn" id="btn-zr" title="Reset view" style="font-size:12px">⟳</button>
+      <button class="zoom-btn" id="btn-zi" title="Zoom in" data-i18n-title="zoomIn">+</button>
+      <button class="zoom-btn" id="btn-zo" title="Zoom out" data-i18n-title="zoomOut">−</button>
+      <button class="zoom-btn" id="btn-zr" title="Reset view" data-i18n-title="zoomReset" style="font-size:12px">⟳</button>
     </div>
   </div>
 </div>
@@ -325,6 +347,7 @@
 <script src="https://d3js.org/d3.v7.min.js"></script>
 <script src="files/clements_data.js"></script>
 <script src="files/bird_phylogeny.js"></script>
+<script src="files/bird_names_zh.js"></script>
 <script>
 'use strict';
 
@@ -387,6 +410,160 @@ const LW_CLADE   = 1.0;
 const LW_GENUS   = 0.8;
 const LW_SPECIES = 0.72;
 const SPECIES_DOT_R = 2.0;   // shared by the seen-species dot and the hover marker
+
+// ── Language ──────────────────────────────────────────────────
+// Every piece of text on the page comes from one of these two tables. Static
+// text is tagged in the HTML (data-i18n, data-i18n-html, data-i18n-title);
+// text the script builds is kept as a function and rebuilt on a switch.
+const I18N = {
+  en: {
+    pageTitle: 'My Bird Tree — Tianbo Qi',
+    title: 'My Bird Tree',
+    back: '← Back to Miscellaneous',
+    lifeList: 'eBird Life List',
+    lifeListHint: 'Export from eBird → My eBird → Life List → Download',
+    exotic: 'Include exotic / naturalized species',
+    taxonomy: 'Taxonomy',
+    downloadTx: '↗ Download Clements Checklist (Cornell Lab)',
+    yourList: 'Your List',
+    seen: 'Species seen',
+    total: 'Total in taxonomy',
+    coverage: 'Coverage',
+    legend: 'Legend',
+    lgAll: '100% of group seen',
+    lgPart: 'Partially seen',
+    lgNone: 'Nothing seen',
+    lgSeen: 'Species in your list',
+    lgUnseen: 'Not yet seen',
+    remarkDongniao: 'Only eBird life list exports are supported for now; 懂鸟 lists are not.',
+    remarkNames: 'Chinese names: species from eBird (Simplified Chinese); genera mostly from ' +
+                 '<a href="https://dongniao.net/taxonomy_tree.html">懂鸟</a>; families and orders ' +
+                 'from Chinese Wikipedia and Wikidata. A few genera keep their scientific name.',
+    remarkVersion: v => `Built from ${v ? 'the eBird/Clements Checklist ' + v : 'the latest eBird/Clements Checklist'}` +
+                        ` — drop another version's CSV above to override. If your eBird list was` +
+                        ` exported under a different version, some species will be "unmatched".`,
+    layoutPhylo: n => 'Phylogenetic tree built to family level from ' +
+                      '<a href="files/bird_phylogeny.json">' +
+                      (n ? n + ' published sources' : 'published sources') + '</a>.',
+    layoutLinnaean: 'Laid out by Linnaean rank — the bundled phylogeny only fits the ' +
+                    'checklist shipped with this page.',
+    canvasHint: 'Scroll to zoom<br>Drag to pan<br>Hover for details',
+    zoomIn: 'Zoom in',
+    zoomOut: 'Zoom out',
+    zoomReset: 'Reset view',
+    hintLoading: 'Loading Clements checklist…',
+    hintAuto: (label, d) => `${label} · auto-loaded ${d} · Drop file to override`,
+    hintCustom: d => `Custom upload · ${d} · Drop another to replace`,
+    hintMissing: 'Drop Clements CSV here, or run scripts/generate_clements_data.py',
+    txStatus: (label, n, phylo) => `${label} · ${n} species · ${phylo ? 'phylogenetic' : 'taxonomic'} layout`,
+    llStatus: (n, f) => `${n} species from ${f}`,
+    unmatched: n => `${n} unmatched`,
+    rank_order: 'Order',
+    rank_family: 'Family',
+    rank_genus: 'Genus',
+    sep: ': ',
+    inList: '✓ In your life list',
+    notSeen: 'Not yet seen',
+    pctSeen: (s, t, p) => `${s} / ${t} species seen (${p}%)`,
+    errEmpty: 'File is empty.',
+    errSci: 'Cannot find scientific name column.',
+    errOrder: 'Cannot find order column.',
+    errNoSpecies: 'No species-level rows found. Check the "category" column.',
+    errNoCountable: 'No countable species found in file.',
+    errRead: f => 'Could not read ' + f,
+    columns: 'Columns: ',
+  },
+  zh: {
+    pageTitle: '我的鸟种树 — Tianbo Qi',
+    title: '我的鸟种树',
+    back: '← 返回 Miscellaneous',
+    lifeList: 'eBird 鸟种记录',
+    lifeListHint: '从 eBird 导出：My eBird → Life List → Download',
+    exotic: '包括外来／归化鸟种',
+    taxonomy: '分类系统',
+    downloadTx: '↗ 下载 Clements 名录（康奈尔鸟类学实验室）',
+    yourList: '我的统计',
+    seen: '已记录鸟种',
+    total: '名录鸟种总数',
+    coverage: '覆盖率',
+    legend: '图例',
+    lgAll: '类群鸟种全部记录',
+    lgPart: '部分记录',
+    lgNone: '尚无记录',
+    lgSeen: '已记录的鸟种',
+    lgUnseen: '尚未记录',
+    remarkDongniao: '目前仅支持 eBird 鸟种记录导出文件，暂不支持懂鸟记录。',
+    remarkNames: '中文名：鸟种名来自 eBird（简体中文）；属名主要来自' +
+                 '<a href="https://dongniao.net/taxonomy_tree.html">懂鸟</a>；目、科名参考中文维基百科与维基数据。' +
+                 '少数属保留学名。',
+    remarkVersion: v => `基于${v ? ' eBird/Clements 名录 ' + v + ' ' : '最新版 eBird/Clements 名录'}构建——` +
+                        `可在上方拖入其他版本的 CSV 替换。若你的 eBird 记录导出时使用的是其他版本，` +
+                        `部分鸟种会显示为“未匹配”。`,
+    layoutPhylo: n => '系统发育树（至科级）依据 ' +
+                      '<a href="files/bird_phylogeny.json">' +
+                      (n ? n + ' 篇已发表文献' : '已发表文献') + '</a>构建。',
+    layoutLinnaean: '按林奈分类阶元排列——内置的系统发育树仅适用于本页自带的名录。',
+    canvasHint: '滚动缩放<br>拖动平移<br>悬停查看详情',
+    zoomIn: '放大',
+    zoomOut: '缩小',
+    zoomReset: '重置视图',
+    hintLoading: '正在加载 Clements 名录…',
+    hintAuto: (label, d) => `${label} · ${d} 自动加载 · 拖入文件可替换`,
+    hintCustom: d => `自定义上传 · ${d} · 拖入其他文件可替换`,
+    hintMissing: '将 Clements CSV 拖到此处，或运行 scripts/generate_clements_data.py',
+    txStatus: (label, n, phylo) => `${label} · ${n} 种 · ${phylo ? '系统发育' : '分类阶元'}排列`,
+    llStatus: (n, f) => `${n} 种，来自 ${f}`,
+    unmatched: n => `${n} 条未匹配`,
+    rank_order: '目',
+    rank_family: '科',
+    rank_genus: '属',
+    sep: '：',
+    inList: '✓ 已在鸟种记录中',
+    notSeen: '尚未记录',
+    pctSeen: (s, t, p) => `已记录 ${s} / ${t} 种（${p}%）`,
+    errEmpty: '文件为空。',
+    errSci: '找不到学名列。',
+    errOrder: '找不到“目”列。',
+    errNoSpecies: '未找到种级记录，请检查 “category” 列。',
+    errNoCountable: '文件中没有可计数的鸟种。',
+    errRead: f => '无法读取 ' + f,
+    columns: '列：',
+  },
+};
+
+const LANG_KEY = 'birdtree-lang';
+// A ?lang= link wins, then the viewer's last choice, then the browser language.
+function initialLang() {
+  try {
+    const q = new URLSearchParams(location.search).get('lang');
+    if (q === 'en' || q === 'zh') return q;
+  } catch (e) { /* ignore */ }
+  try {
+    const s = localStorage.getItem(LANG_KEY);
+    if (s === 'en' || s === 'zh') return s;
+  } catch (e) { /* storage blocked */ }
+  return (navigator.language || '').toLowerCase().startsWith('zh') ? 'zh' : 'en';
+}
+let LANG = initialLang();
+
+function t(key, ...args) {
+  const v = key in I18N[LANG] ? I18N[LANG][key] : I18N.en[key];
+  return typeof v === 'function' ? v(...args) : v;
+}
+
+// Chinese names from files/bird_names_zh.js: species by species_code,
+// genera, families and orders by scientific name. Missing entries fall back to English.
+const ZH_NAMES = window.BIRD_NAMES_ZH || {};
+function zhLookup(kind, key) {
+  const m = ZH_NAMES[kind];
+  return (m && key && m[key]) || '';
+}
+// A taxon's name in the current language: the Chinese name in Chinese mode,
+// else the English common name, else (orders, genera) the scientific name.
+function displayName(d) {
+  if (LANG === 'zh' && d.zhName) return d.zhName;
+  return d.comName || d.name;
+}
 
 // ── Global state ──────────────────────────────────────────────
 let precomp      = null;   // { root, nodesByRank, orderBands, totalSpecies }
@@ -488,10 +665,10 @@ function resolveSpecies(code, sci) {
 
 // ── Build hierarchy data structure ────────────────────────────
 function buildHierarchy(rows) {
-  if (!rows.length) throw new Error('File is empty.');
+  if (!rows.length) throw new Error(t('errEmpty'));
   const cols = detectCols(rows[0]);
-  if (!cols.sci)   throw new Error('Cannot find scientific name column.\nColumns: ' + Object.keys(rows[0]).slice(0,8).join(', '));
-  if (!cols.order) throw new Error('Cannot find order column.\nColumns: ' + Object.keys(rows[0]).slice(0,8).join(', '));
+  if (!cols.sci)   throw new Error(t('errSci') + '\n' + t('columns') + Object.keys(rows[0]).slice(0,8).join(', '));
+  if (!cols.order) throw new Error(t('errOrder') + '\n' + t('columns') + Object.keys(rows[0]).slice(0,8).join(', '));
 
   const root = { name: 'Aves', type: 'root', children: [] };
   const oMap = new Map(), fMap = new Map(), gMap = new Map();
@@ -516,17 +693,19 @@ function buildHierarchy(rows) {
     sciSet.add(sci);
     const code = cols.code && row[cols.code]?.trim();
     if (code) codeIndex[code] = sci;
+    // Keyed by species_code, so a CSV without codes falls back to English.
+    const zh = zhLookup('species', code);
     const genus = sci.split(' ')[0];
 
-    if (!oMap.has(order)) { const n={name:order,type:'order',children:[]}; oMap.set(order,n); root.children.push(n); }
+    if (!oMap.has(order)) { const n={name:order,zhName:zhLookup('order',order),type:'order',children:[]}; oMap.set(order,n); root.children.push(n); }
     const fk = order+'\0'+famSci;
-    if (!fMap.has(fk)) { const n={name:famSci,comName:famCom,type:'family',order,children:[]}; fMap.set(fk,n); oMap.get(order).children.push(n); }
+    if (!fMap.has(fk)) { const n={name:famSci,comName:famCom,zhName:zhLookup('family',famSci),type:'family',order,children:[]}; fMap.set(fk,n); oMap.get(order).children.push(n); }
     const gk = fk+'\0'+genus;
-    if (!gMap.has(gk)) { const n={name:genus,type:'genus',children:[]}; gMap.set(gk,n); fMap.get(fk).children.push(n); }
-    gMap.get(gk).children.push({ name: sci, comName: com, type: 'species' });
+    if (!gMap.has(gk)) { const n={name:genus,zhName:zhLookup('genus',genus),type:'genus',children:[]}; gMap.set(gk,n); fMap.get(fk).children.push(n); }
+    gMap.get(gk).children.push({ name: sci, comName: com, zhName: zh, type: 'species' });
   }
 
-  if (!count) throw new Error('No species-level rows found. Check the "category" column.');
+  if (!count) throw new Error(t('errNoSpecies'));
   // famSci -> family data node, for grafting onto the phylogeny
   const famIndex = new Map();
   for (const n of fMap.values()) famIndex.set(n.name, n);
@@ -664,7 +843,7 @@ function precompute(hierarchyRoot, phyloMode) {
     for (const f of fams) {
       const name = f.data.order || '';
       if (!cur || cur.data.name !== name) {
-        cur = { rank: 'order', data: { name, type: 'order' },
+        cur = { rank: 'order', data: { name, zhName: zhLookup('order', name), type: 'order' },
                 x0: f.x0, x1: f.x1, families: [f] };
         orderBands.push(cur);
       } else {
@@ -767,8 +946,8 @@ function parseLifeList(rows) {
 
 // Status line for the life-list zone; flags rows the taxonomy has no slot for.
 function lifeListStatus() {
-  const base = `${seenSet.size.toLocaleString()} species from ${lifeListName}`;
-  return unmatchedCount ? `${base} · ${unmatchedCount.toLocaleString()} unmatched` : base;
+  const base = t('llStatus', seenSet.size.toLocaleString(), lifeListName);
+  return unmatchedCount ? `${base} · ${t('unmatched', unmatchedCount.toLocaleString())}` : base;
 }
 
 // ── Render ────────────────────────────────────────────────────
@@ -1067,7 +1246,7 @@ function shouldFlip(angle) {
 // rather than shrunk or overlapped. Species are not labelled: the tooltip
 // names them, and thousands of labels slowed every redraw.
 const LABEL_GROW = 0.7;
-const LABEL_FONT = 'Inter, system-ui, sans-serif';
+const LABEL_FONT = "Inter, system-ui, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', 'Noto Sans CJK SC', sans-serif";
 
 // On-screen size for a level's labels.
 function labelPx(base, cap) {
@@ -1103,7 +1282,7 @@ function drawLabels(ctx) {
       const span = node.x1 - node.x0;
       if (!fits(px, span * lblR * k)) continue;
       ctx.fillStyle = node.seenPct > 0 ? '#14532d' : '#857f76';
-      radialText(ctx, node.data.name, lblR, (node.x0 + node.x1) / 2 + DRAW_OFFSET, 'out');
+      radialText(ctx, displayName(node.data), lblR, (node.x0 + node.x1) / 2 + DRAW_OFFSET, 'out');
     }
   }
 
@@ -1111,7 +1290,7 @@ function drawLabels(ctx) {
   // zoomed in, and only where the name fits inside that band.
   if (k > 2) {
     for (const [rank, base, cap, style, text] of [
-      ['family', 7, 32, '500', n => n.data.comName || n.data.name],
+      ['family', 7, 32, '500', n => displayName(n.data)],
     ]) {
       const px = labelPx(base, cap);
       ctx.font = `${style} ${px / k}px ${LABEL_FONT}`;
@@ -1213,17 +1392,18 @@ const ttTag  = document.getElementById('tt-tag');
 function showTooltip(node, ex, ey) {
   const d = node.data;
   if (d.type === 'species') {
-    ttName.textContent = d.comName;
+    ttName.textContent = displayName(d);
     ttSci.textContent  = d.name;
     ttPct.textContent  = '';
-    ttTag.textContent  = node.seenCount > 0 ? '✓ In your life list' : 'Not yet seen';
+    ttTag.textContent  = node.seenCount > 0 ? t('inList') : t('notSeen');
     ttTag.style.color  = node.seenCount > 0 ? '#15803d' : '#6b7280';
   } else {
-    const label = { order:'Order', family:'Family', genus:'Genus' }[d.type] || '';
-    ttName.textContent = label + ': ' + (d.comName && d.comName !== d.name ? d.comName : d.name);
-    ttSci.textContent  = (d.comName && d.comName !== d.name) ? d.name : '';
+    const label = t('rank_' + d.type) || '';
+    const shown = displayName(d);
+    ttName.textContent = label ? label + t('sep') + shown : shown;
+    ttSci.textContent  = shown !== d.name ? d.name : '';
     const pct = (node.seenPct * 100).toFixed(1);
-    ttPct.textContent  = `${node.seenCount.toLocaleString()} / ${node.totalCount.toLocaleString()} species seen (${pct}%)`;
+    ttPct.textContent  = t('pctSeen', node.seenCount.toLocaleString(), node.totalCount.toLocaleString(), pct);
     ttTag.textContent  = '';
   }
   posTooltip(ex, ey);
@@ -1335,7 +1515,7 @@ function readFile(file) {
   return new Promise((resolve, reject) => {
     const r = new FileReader();
     r.onload  = e => resolve(e.target.result);
-    r.onerror = () => reject(new Error('Could not read ' + file.name));
+    r.onerror = () => reject(new Error(t('errRead', file.name)));
     r.readAsText(file, 'UTF-8');
   });
 }
@@ -1361,11 +1541,18 @@ function setupZone(zoneId, inputId, onFile) {
   });
 }
 
+// Status lines are kept as functions so a language switch can rebuild them.
+const statusText = {};
+function setStatus(statusId, fn) {
+  statusText[statusId] = fn;
+  document.getElementById(statusId).textContent = fn();
+}
+
 function zoneLoaded(zoneId, statusId, msg) {
   const z = document.getElementById(zoneId);
   z.classList.remove('drag-over','error');
   z.classList.add('loaded');
-  document.getElementById(statusId).textContent = msg;
+  setStatus(statusId, typeof msg === 'function' ? msg : () => msg);
 }
 
 function zoneError(zoneId, msg) {
@@ -1373,7 +1560,8 @@ function zoneError(zoneId, msg) {
   z.classList.remove('loaded');
   z.classList.add('error');
   const sid = zoneId === 'zone-tx' ? 'status-tx' : 'status-ll';
-  document.getElementById(sid).textContent = '⚠ ' + msg.split('\n')[0];
+  const line = '⚠ ' + msg.split('\n')[0];
+  setStatus(sid, () => line);
 }
 
 // ── Stats update ───────────────────────────────────────────────
@@ -1396,12 +1584,9 @@ function updateLayoutNote() {
   if (phyloMode) {
     const m = (window.BIRD_PHYLOGENY && window.BIRD_PHYLOGENY.meta) || {};
     const n = m.sourceCount || (m.sources && m.sources.length) || 0;
-    rem.innerHTML = 'Phylogenetic tree built to family level from ' +
-      '<a href="files/bird_phylogeny.json">' +
-      (n ? n + ' published sources' : 'published sources') + '</a>.';
+    rem.innerHTML = t('layoutPhylo', n);
   } else {
-    rem.textContent = 'Laid out by Linnaean rank — the bundled phylogeny only fits the ' +
-      'checklist shipped with this page.';
+    rem.textContent = t('layoutLinnaean');
   }
 }
 
@@ -1429,10 +1614,10 @@ function processTaxonomy(rows, label, allowPhylo) {
   annotate();
   updateStats();
   scheduleRender();
-  const layoutName = phyloMode ? 'phylogenetic' : 'taxonomic';
+  const phylo = phyloMode;
   zoneLoaded('zone-tx', 'status-tx',
-             `${label} · ${totalSpecies.toLocaleString()} species · ${layoutName} layout`);
-  if (lifeListRows) zoneLoaded('zone-ll', 'status-ll', lifeListStatus());
+             () => t('txStatus', label, totalSpecies.toLocaleString(), phylo));
+  if (lifeListRows) zoneLoaded('zone-ll', 'status-ll', lifeListStatus);
 }
 
 // ── Process life list ──────────────────────────────────────────
@@ -1440,17 +1625,25 @@ function processLifeList(rows, fname) {
   lifeListRows = rows;
   lifeListName = fname;
   seenSet = parseLifeList(rows);
-  if (seenSet.size === 0) throw new Error('No countable species found in file.');
+  if (seenSet.size === 0) throw new Error(t('errNoCountable'));
   annotate();
   updateStats();
   scheduleRender();
-  zoneLoaded('zone-ll', 'status-ll', lifeListStatus());
+  zoneLoaded('zone-ll', 'status-ll', lifeListStatus);
+}
+
+// The taxonomy hint and version remark, rebuilt on a language switch.
+let hintText      = () => t('hintLoading');
+let remarkVersion = () => t('remarkVersion', '');
+function setHint(fn) {
+  hintText = fn;
+  document.getElementById('hint-tx').textContent = fn();
 }
 
 // ── Upload zones ───────────────────────────────────────────────
 setupZone('zone-tx', 'input-tx', (rows, fname) => {
   const today = new Date().toISOString().slice(0, 10);
-  document.getElementById('hint-tx').textContent = `Custom upload · ${today} · Drop another to replace`;
+  setHint(() => t('hintCustom', today));
   processTaxonomy(rows, fname, false);
 });
 
@@ -1462,7 +1655,7 @@ document.getElementById('chk-exotic').addEventListener('change', () => {
   annotate();
   updateStats();
   scheduleRender();
-  zoneLoaded('zone-ll', 'status-ll', lifeListStatus());
+  zoneLoaded('zone-ll', 'status-ll', lifeListStatus);
 });
 
 // ── Auto-load Clements from files/clements_data.js ────────────
@@ -1472,29 +1665,57 @@ document.getElementById('chk-exotic').addEventListener('change', () => {
 // file://, a local server, or GitHub Pages — unlike fetch(), which
 // browsers block for local file:// URLs.
 (function autoLoadTaxonomy() {
-  const hintEl = document.getElementById('hint-tx');
   const today  = new Date().toISOString().slice(0, 10);
 
   if (typeof window.CLEMENTS_CSV_TEXT === 'string') {
     const label = window.CLEMENTS_LABEL || 'Clements checklist';
     const rows  = parseCSV(window.CLEMENTS_CSV_TEXT);
-    hintEl.textContent = `${label} · auto-loaded ${today} · Drop file to override`;
-    const remarkEl = document.getElementById('remark-version');
-    if (remarkEl) {
-      const version = window.CLEMENTS_VERSION ? ` ${window.CLEMENTS_VERSION}` : '';
-      remarkEl.innerHTML =
-        `Built from the eBird/Clements Checklist${version} — drop another version's CSV above ` +
-        `to override. If your eBird list was exported under a different version, some ` +
-        `species will be "unmatched".`;
-    }
+    setHint(() => t('hintAuto', label, today));
+    const version = window.CLEMENTS_VERSION || '';
+    remarkVersion = () => t('remarkVersion', version);
     processTaxonomy(rows, label, true);
     return;
   }
 
-  hintEl.textContent = 'Drop Clements CSV here, or run scripts/generate_clements_data.py';
+  setHint(() => t('hintMissing'));
 })();
 
+// ── Language switch ────────────────────────────────────────────
+// Re-renders every piece of text in the current language: tagged static
+// text, the status lines and hints the script built, and (on the next
+// frame) the canvas labels.
+function applyLang() {
+  document.documentElement.lang = LANG === 'zh' ? 'zh-Hans' : 'en';
+  document.title = t('pageTitle');
+  for (const el of document.querySelectorAll('[data-i18n]'))      el.textContent = t(el.dataset.i18n);
+  for (const el of document.querySelectorAll('[data-i18n-html]')) el.innerHTML   = t(el.dataset.i18nHtml);
+  for (const el of document.querySelectorAll('[data-i18n-title]')) {
+    el.title = t(el.dataset.i18nTitle);
+    el.setAttribute('aria-label', el.title);
+  }
+  for (const b of document.querySelectorAll('.lang-switch button')) {
+    b.setAttribute('aria-pressed', String(b.dataset.lang === LANG));
+  }
+  document.getElementById('hint-tx').textContent = hintText();
+  const rv = document.getElementById('remark-version');
+  if (rv) rv.textContent = remarkVersion();
+  for (const id in statusText) document.getElementById(id).textContent = statusText[id]();
+  updateLayoutNote();
+  hideTooltip();
+  scheduleRender();
+}
+
+for (const b of document.querySelectorAll('.lang-switch button')) {
+  b.addEventListener('click', () => {
+    if (b.dataset.lang === LANG) return;
+    LANG = b.dataset.lang;
+    try { localStorage.setItem(LANG_KEY, LANG); } catch (e) { /* storage blocked */ }
+    applyLang();
+  });
+}
+
 // ── Init ───────────────────────────────────────────────────────
+applyLang();
 resize();
 scheduleRender();
 </script>
