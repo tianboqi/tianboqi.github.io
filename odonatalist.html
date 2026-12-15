@@ -78,7 +78,6 @@
 
     .stats-block { background: var(--surface); border-radius: 8px; padding: 12px 14px; }
     .stat-row { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px; }
-    .stat-row[hidden] { display: none; }
     .stat-label { font-size: 0.72rem; color: var(--ink-faint); }
     .stat-value { font-size: 0.85rem; font-weight: 700; }
     .stat-value.green { color: var(--seen-dk); }
@@ -293,10 +292,6 @@
     <div class="section-label">Your List</div>
     <div class="stats-block">
       <div class="stat-row"><span class="stat-label">Species ticked</span><span class="stat-value green" id="stat-seen">0</span></div>
-      <div class="stat-row" id="row-cn" hidden><span class="stat-label">Species of China</span><span class="stat-value" id="stat-cn">—</span></div>
-      <div class="stat-row" id="row-na" hidden><span class="stat-label">Species of North America</span><span class="stat-value" id="stat-na">—</span></div>
-      <div class="stat-row" id="row-eu" hidden><span class="stat-label">Species of Europe</span><span class="stat-value" id="stat-eu">—</span></div>
-      <div class="stat-row" id="row-au" hidden><span class="stat-label">Species of Australia &amp; NZ</span><span class="stat-value" id="stat-au">—</span></div>
       <div class="stat-row"><span class="stat-label">Families</span><span class="stat-value" id="stat-fam">0</span></div>
       <div class="stat-row"><span class="stat-label">Total species</span><span class="stat-value" id="stat-total">—</span></div>
       <div class="progress-bar-wrap"><div class="progress-bar" id="stat-bar" style="width:0%"></div></div>
@@ -441,12 +436,6 @@ function updateStats() {
   $('stat-total').textContent = tax.species.length.toLocaleString();
   $('stat-bar').style.width   = (seen.size / tax.species.length * 100).toFixed(2) + '%';
   $('btn-export').disabled    = seen.size === 0;
-  for (const [key, r] of Object.entries(REGIONS)) {
-    if (!r.data) continue;
-    let n = 0;
-    for (const sci of seen) if (r.has(tax.bySci.get(sci))) n++;
-    $('stat-' + key).textContent = `${n.toLocaleString()} / ${r.data.count.toLocaleString()}`;
-  }
 }
 
 // ── Rendering ───────────────────────────────────────────────
@@ -732,7 +721,6 @@ if (!tax) {
     o.textContent = `${r.label} (${r.data.count})`;
     $('sel-region').appendChild(o);
     $('region-pick').hidden = false;
-    $('row-' + key).hidden = false;
     notes.push(r.label);
     if (r.data.lost.length) console.warn(`${r.label}: rows not placed`, r.data.lost);
   }
